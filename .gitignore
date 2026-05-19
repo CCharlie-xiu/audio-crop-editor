@@ -1,6 +1,7 @@
 node_modules/
 dist/
 build/
+bun.lock
 
 __pycache__/
 *.pyc

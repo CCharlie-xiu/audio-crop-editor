@@ -21,7 +21,11 @@
       "Bash(ls -la ~/.cache/huggingface/hub/ 2>/dev/null | head -10)",
       "Bash(git add *)",
       "Bash(git commit -m ' *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(rm package-lock.json)",
+      "Bash(bun install *)",
+      "Bash(bun --version)",
+      "Bash(bun run *)"
     ]
   }
 }

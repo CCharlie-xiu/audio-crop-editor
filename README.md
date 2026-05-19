@@ -14,11 +14,11 @@
 
 ```bash
 cd client
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-访问 http://localhost:5173
+访问 http://localhost:7421
 
 无需后端，纯浏览器运行。音频裁剪在浏览器内通过 FFmpeg.wasm 完成。
 

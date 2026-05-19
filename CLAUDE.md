@@ -18,8 +18,8 @@ The core workflow is fully client-side. Server is optional (for AI transcription
 ## Common Commands
 
 ```bash
-cd client && npm run dev      # Dev server :5173
-cd client && npm run build    # Production build → client/dist/
+cd client && bun run dev      # Dev server :7421
+cd client && bun run build    # Production build → client/dist/
 ```
 
 ## Key Dependencies
