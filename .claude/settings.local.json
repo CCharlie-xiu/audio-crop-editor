@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git --version)",
+      "Bash(npm --version)",
+      "Bash(npm create *)",
+      "Bash(pip install *)",
+      "Bash(npx tsc *)",
+      "Bash(gh auth *)"
+    ]
+  }
+}
