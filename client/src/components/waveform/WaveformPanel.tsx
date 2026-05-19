@@ -2,7 +2,7 @@ import { useRef, useEffect, useCallback } from 'react';
 import WaveSurfer from 'wavesurfer.js';
 import RegionsPlugin from 'wavesurfer.js/dist/plugins/regions.js';
 import { useApp } from '../../store/app-context';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 
 export default function WaveformPanel() {
   const { state } = useApp();

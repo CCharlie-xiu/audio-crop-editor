@@ -1,45 +1,44 @@
 import uuid
-from openai import OpenAI
+import os
+from faster_whisper import WhisperModel
 
-from ..config import settings
 from ..models.schemas import SegmentOut
-from .audio_service import reencode_for_whisper
+
+
+# Load model globally (lazy init on first call)
+_model = None
+
+
+def _get_model() -> WhisperModel:
+    global _model
+    if _model is None:
+        # Uses "base" model (good balance of speed/accuracy).
+        # 中文推荐 base 或 small；首次运行自动下载约 1GB。
+        # 可选: "tiny" (更快但略差) / "small" (更好但稍慢)
+        _model = WhisperModel("base", device="cpu", compute_type="int8")
+    return _model
 
 
 def transcribe_audio(filepath: str, language: str = "auto") -> list[SegmentOut]:
-    """Transcribe audio using OpenAI Whisper API. Returns timestamped segments."""
-    if not settings.openai_api_key:
-        raise ValueError("OPENAI_API_KEY not configured")
+    """Transcribe audio using local faster-whisper model. Returns timestamped segments."""
+    model = _get_model()
 
-    client = OpenAI(api_key=settings.openai_api_key)
+    lang = None if language == "auto" else language
 
-    # Re-encode to 16kHz mono WAV for Whisper (smaller = faster + cheaper)
-    import tempfile
-    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-        reencoded = reencode_for_whisper(filepath, tmp.name)
+    segments, info = model.transcribe(
+        filepath,
+        language=lang,
+        beam_size=5,
+        vad_filter=True,  # filter out silence
+    )
 
-    try:
-        with open(reencoded, "rb") as audio_file:
-            kwargs = {
-                "model": "whisper-1",
-                "file": audio_file,
-                "response_format": "verbose_json",
-                "timestamp_granularities": ["segment"],
-            }
-            if language and language != "auto":
-                kwargs["language"] = language
+    result = []
+    for seg in segments:
+        result.append(SegmentOut(
+            id=uuid.uuid4().hex[:8],
+            start=round(seg.start, 2),
+            end=round(seg.end, 2),
+            text=seg.text.strip(),
+        ))
 
-            response = client.audio.transcriptions.create(**kwargs)
-
-        segments = []
-        for seg in response.segments:
-            segments.append(SegmentOut(
-                id=uuid.uuid4().hex[:8],
-                start=round(seg.start, 2),
-                end=round(seg.end, 2),
-                text=seg.text.strip(),
-            ))
-        return segments
-    finally:
-        import os
-        os.unlink(reencoded)
+    return result

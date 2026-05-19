@@ -2,7 +2,6 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    openai_api_key: str = ""
     upload_dir: str = "uploads"
     output_dir: str = "output"
     max_file_size_mb: int = 200

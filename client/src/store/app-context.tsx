@@ -1,5 +1,5 @@
 import { createContext, useContext, useReducer, type ReactNode } from 'react';
-import type { AppState, AppAction, Segment } from '../types';
+import type { AppState, AppAction } from '../types';
 
 const initialState: AppState = {
   phase: 'idle',

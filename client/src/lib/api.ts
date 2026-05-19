@@ -1,5 +1,3 @@
-import type { Segment } from '../types';
-
 interface UploadResponse {
   task_id: string;
   filename: string;

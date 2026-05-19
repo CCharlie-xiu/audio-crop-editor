@@ -6,7 +6,21 @@
       "Bash(npm create *)",
       "Bash(pip install *)",
       "Bash(npx tsc *)",
-      "Bash(gh auth *)"
+      "Bash(gh auth *)",
+      "Bash(gh repo *)",
+      "Bash(npm run *)",
+      "Bash(timeout 8 uvicorn app.main:app --host 127.0.0.1 --port 8000)",
+      "Bash(uvicorn app.main:app --host 127.0.0.1 --port 8000)",
+      "Bash(curl -s http://127.0.0.1:8000/api/health)",
+      "Bash(kill %1)",
+      "Bash(netstat -ano)",
+      "Bash(kill 38688)",
+      "Bash(pip uninstall *)",
+      "Bash(timeout 15 uvicorn app.main:app --host 127.0.0.1 --port 5201)",
+      "Bash(python -c ' *)",
+      "Bash(ls -la ~/.cache/huggingface/hub/ 2>/dev/null | head -10)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
     ]
   }
 }

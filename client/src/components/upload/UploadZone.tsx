@@ -1,4 +1,4 @@
-import { Music, Upload } from 'lucide-react';
+import { Music } from 'lucide-react';
 import { useCallback, useRef } from 'react';
 import { useAudioUpload } from '../../hooks/useAudioUpload';
 import { useApp } from '../../store/app-context';

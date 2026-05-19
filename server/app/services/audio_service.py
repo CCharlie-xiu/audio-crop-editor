@@ -50,14 +50,3 @@ def probe_duration(filepath: str) -> float:
             pass
         return 0.0
 
-
-def reencode_for_whisper(input_path: str, output_path: str) -> str:
-    """Re-encode audio to 16kHz mono WAV for Whisper API (reduces size)."""
-    cmd = [
-        "ffmpeg", "-i", input_path,
-        "-ar", "16000", "-ac", "1",
-        "-c:a", "pcm_s16le",
-        "-y", output_path,
-    ]
-    subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-    return output_path
