@@ -4,55 +4,58 @@ import type { AppState, AppAction } from '../types';
 const initialState: AppState = {
   phase: 'idle',
   audioFile: null,
-  taskId: null,
   audioUrl: null,
   audioDuration: 0,
-  segments: [],
-  croppedUrl: null,
+  keepSegments: [],
+  isPlaying: false,
+  currentTime: 0,
   error: null,
 };
 
+function mergeSegments(segments: { start: number; end: number }[]) {
+  if (segments.length === 0) return [];
+  const sorted = [...segments].sort((a, b) => a.start - b.start);
+  const merged: { start: number; end: number }[] = [];
+  for (const s of sorted) {
+    if (merged.length > 0 && s.start <= merged[merged.length - 1].end) {
+      merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, s.end);
+    } else {
+      merged.push({ ...s });
+    }
+  }
+  return merged;
+}
+
 function reducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
-    case 'SET_AUDIO':
+    case 'LOAD_AUDIO':
       return {
-        ...state,
-        phase: 'uploaded',
+        ...initialState,
+        phase: 'loaded',
         audioFile: action.file,
         audioUrl: action.url,
         audioDuration: action.duration,
-        taskId: action.taskId,
-        segments: [],
-        croppedUrl: null,
-        error: null,
       };
-    case 'SET_TRANSCRIBING':
-      return { ...state, phase: 'transcribing', error: null };
-    case 'SET_TRANSCRIPTION':
-      return { ...state, phase: 'transcribed', segments: action.segments };
-    case 'TOGGLE_SEGMENT':
-      return {
-        ...state,
-        segments: state.segments.map((s) =>
-          s.id === action.id ? { ...s, selected: !s.selected } : s
-        ),
-      };
-    case 'SELECT_ALL':
-      return {
-        ...state,
-        segments: state.segments.map((s) => ({ ...s, selected: true })),
-      };
-    case 'DESELECT_ALL':
-      return {
-        ...state,
-        segments: state.segments.map((s) => ({ ...s, selected: false })),
-      };
-    case 'SET_CROPPING':
-      return { ...state, phase: 'cropping', error: null };
-    case 'SET_CROP_DONE':
-      return { ...state, phase: 'done', croppedUrl: action.url };
+    case 'ADD_KEEP_SEGMENT': {
+      if (action.end - action.start < 0.1) return state;
+      const segments = mergeSegments([
+        ...state.keepSegments,
+        { start: action.start, end: action.end },
+      ]);
+      return { ...state, keepSegments: segments };
+    }
+    case 'SET_PLAYING':
+      return { ...state, isPlaying: action.isPlaying };
+    case 'SET_TIME':
+      return { ...state, currentTime: action.time };
+    case 'SET_SAVING':
+      return { ...state, phase: 'saving' };
+    case 'SET_DONE':
+      return { ...state, phase: 'loaded' };
     case 'SET_ERROR':
-      return { ...state, phase: 'uploaded', error: action.error };
+      return { ...state, error: action.error, phase: 'loaded' };
+    case 'CLEAR_SEGMENTS':
+      return { ...state, keepSegments: [] };
     case 'RESET':
       return initialState;
     default:

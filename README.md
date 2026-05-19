@@ -1,45 +1,29 @@
 # 音频版裁剪
 
-上传音频 → 自动转写为文字 → 选择想要的段落 → 一键裁剪音频。
+上传音频，边听边标记保留段落，一键裁剪下载。
+
+## 工作方式
+
+1. 上传音频文件（MP3 / WAV / M4A / OGG）
+2. 按 ▶ **播放** — 正常听过的段落自动标记为<span style="color:#10B981">绿色保留</span>
+3. 不想保留的地方按 ⏭ **跳过** 即可
+4. 播放完后点击 **保存裁剪**，自动裁剪只保留绿色段
+5. 下载最终音频
 
 ## 快速开始
 
-### 前置要求
-
-- Node.js 18+
-- Python 3.10+
-- FFmpeg（[下载](https://ffmpeg.org/download.html)）
-- 首次运行需联网下载模型（~1GB，仅一次）
-
-### 安装
-
 ```bash
-# 1. 安装后端依赖
-cd server
-pip install -r requirements.txt
-
-# 2. 安装前端依赖
-cd ../client
+cd client
 npm install
-
-# 3. 启动（开两个终端）
-cd server && uvicorn app.main:app --reload --port 5200
-cd client && npm run dev
+npm run dev
 ```
 
 访问 http://localhost:5173
 
-### Usage
+无需后端，纯浏览器运行。音频裁剪在浏览器内通过 FFmpeg.wasm 完成。
 
-1. 拖拽或点击上传音频文件（MP3 / WAV / M4A / OGG）
-2. 等待自动转写完成（首次会下载模型）
-3. 点击文字段落选择/取消选择
-4. 点击"裁剪选中"按钮
-5. 下载裁剪后的音频
+## 技术栈
 
-### 技术栈
-
-- **前端**: React 19 + Vite 6 + TypeScript + Tailwind CSS v4 + wavesurfer.js
-- **后端**: Python FastAPI
-- **转写**: faster-whisper（本地运行，免费，无需 API Key）
-- **裁剪**: FFmpeg
+- **React 19 + Vite 6 + TypeScript + Tailwind CSS v4**
+- **wavesurfer.js** — 音频波形可视化
+- **FFmpeg.wasm** — 浏览器端音频裁剪（WebAssembly）

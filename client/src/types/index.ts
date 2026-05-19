@@ -1,38 +1,28 @@
-export type AppPhase =
-  | 'idle'
-  | 'uploaded'
-  | 'transcribing'
-  | 'transcribed'
-  | 'cropping'
-  | 'done';
+export type AppPhase = 'idle' | 'loaded' | 'saving';
 
-export interface Segment {
-  id: string;
+export interface KeepSegment {
   start: number;
   end: number;
-  text: string;
-  selected: boolean;
 }
 
 export interface AppState {
   phase: AppPhase;
   audioFile: File | null;
-  taskId: string | null;
   audioUrl: string | null;
   audioDuration: number;
-  segments: Segment[];
-  croppedUrl: string | null;
+  keepSegments: KeepSegment[];
+  isPlaying: boolean;
+  currentTime: number;
   error: string | null;
 }
 
 export type AppAction =
-  | { type: 'SET_AUDIO'; file: File; url: string; duration: number; taskId: string }
-  | { type: 'SET_TRANSCRIBING' }
-  | { type: 'SET_TRANSCRIPTION'; segments: Segment[] }
-  | { type: 'TOGGLE_SEGMENT'; id: string }
-  | { type: 'SELECT_ALL' }
-  | { type: 'DESELECT_ALL' }
-  | { type: 'SET_CROPPING' }
-  | { type: 'SET_CROP_DONE'; url: string }
+  | { type: 'LOAD_AUDIO'; file: File; url: string; duration: number }
+  | { type: 'ADD_KEEP_SEGMENT'; start: number; end: number }
+  | { type: 'SET_PLAYING'; isPlaying: boolean }
+  | { type: 'SET_TIME'; time: number }
+  | { type: 'SET_SAVING' }
+  | { type: 'SET_DONE' }
   | { type: 'SET_ERROR'; error: string }
+  | { type: 'CLEAR_SEGMENTS' }
   | { type: 'RESET' };

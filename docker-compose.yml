@@ -1,20 +1,6 @@
-version: "3.9"
-
 services:
   app:
     build: .
     ports:
-      - "5200:5200"
-    volumes:
-      # Persist model cache so it doesn't re-download on restart
-      - whisper-models:/app/models
-      # Persist uploads and output
-      - audio-data:/app/server/uploads
-      - audio-data:/app/server/output
-    environment:
-      - HF_HUB_CACHE=/app/models
+      - "5200:80"
     restart: unless-stopped
-
-volumes:
-  whisper-models:
-  audio-data:

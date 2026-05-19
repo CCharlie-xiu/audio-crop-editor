@@ -4,42 +4,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-音频版裁剪 — a web-based audio editor that transcribes audio, lets users select text segments, and crops audio to keep only selected segments.
+音频版裁剪 — a client-only web-based audio editor. Upload audio, play to mark keep segments, skip unwanted parts, then crop and download.
 
 ## Architecture
 
 ```
 client/    — React 19 + Vite 6 + TypeScript + Tailwind CSS v4
-server/    — Python FastAPI backend
+server/    — (optional) Python FastAPI backend
 ```
 
-- **Client**: Vite dev server runs on `:5173`, proxies `/api` to backend `:5200`
-- **Server**: FastAPI with `uvicorn app.main:app --reload --port 5200`
+The core workflow is fully client-side. Server is optional (for AI transcription).
 
 ## Common Commands
 
 ```bash
-# Client dev
-cd client && npm run dev
-
-# Server dev
-cd server && uvicorn app.main:app --reload --port 5200
-
-# Client build
-cd client && npm run build
-
-# Server deps install
-cd server && pip install -r requirements.txt
+cd client && npm run dev      # Dev server :5173
+cd client && npm run build    # Production build → client/dist/
 ```
 
 ## Key Dependencies
 
-- **wavesurfer.js** — audio waveform visualization with RegionsPlugin
-- **faster-whisper** — local speech-to-text (no API key needed, auto-downloads model on first run)
-- **FFmpeg** — audio cropping (aselect filter for non-contiguous segments)
+- **wavesurfer.js** — audio waveform with RegionsPlugin
+- **FFmpeg.wasm** — client-side audio cropping via WebAssembly
+  - Loads core from unpkg CDN on first use (cached after)
 
 ## Important Notes
 
-- **faster-whisper** downloads ~1GB model on first use (one-time)
-- FFmpeg must be installed on the system for audio cropping
-- In-memory task store (tasks expire after 30 minutes)
+- The app is fully client-side (no backend needed)
+- FFmpeg.wasm loads ~30MB WASM from CDN on first crop (one-time)
+- Server directory contains optional FastAPI backend with faster-whisper for AI transcription
